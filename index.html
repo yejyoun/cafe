@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySpot - 대학생을 위한 공부하기 좋은 카페 찾기</title>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="app">
+    <!-- Header / Navigation Bar -->
+    <header>
+      <div class="nav-container">
+        <a href="#/" class="logo">
+          <i class="fas fa-graduation-cap"></i>
+          <span>StudySpot</span>
+        </a>
+        
+        <nav class="nav-menu">
+          <a href="#/" id="nav-home" class="nav-link active">
+            <i class="fas fa-search"></i>
+            <span>카페 찾기</span>
+          </a>
+          <a href="#/mypage" id="nav-mypage" class="nav-link">
+            <i class="fas fa-user"></i>
+            <span>마이페이지</span>
+          </a>
+        </nav>
+        
+        <!-- Authentication Block -->
+        <div class="nav-auth-section">
+          <!-- Guest Navigation (Logged Out) -->
+          <div id="guest-nav" class="auth-buttons">
+            <button id="btn-nav-login" class="btn-login">로그인</button>
+            <button id="btn-nav-register" class="btn-register">회원가입</button>
+          </div>
+          
+          <!-- User Navigation (Logged In) -->
+          <div id="user-nav" class="user-menu-container" style="display: none;">
+            <button id="user-profile-name-btn" class="user-profile-btn">
+              <div class="user-avatar">U</div>
+              <span>사용자</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div id="user-dropdown" class="user-dropdown">
+              <a href="#/mypage" class="dropdown-item">
+                <i class="far fa-bookmark"></i> 즐겨찾기 목록
+              </a>
+              <a href="#/mypage" class="dropdown-item" onclick="setTimeout(() => switchMyPageTab('reviews'), 50)">
+                <i class="far fa-edit"></i> 내가 쓴 리뷰
+              </a>
+              <div class="dropdown-divider"></div>
+              <button id="btn-logout" class="dropdown-item text-danger" style="color: var(--danger)">
+                <i class="fas fa-sign-out-alt"></i> 로그아웃
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main>
+      
+      <!-- VIEW 1: HOME / SEARCH & FILTERS -->
+      <div id="home-view" class="view active">
+        <!-- Hero Search Section -->
+        <section class="hero-section">
+          <h1 class="hero-title">공부하기 좋은 최적의 카페를 찾아서</h1>
+          <p class="hero-subtitle">대학생들을 위한 콘센트 배치, 와이파이 성능, 소음도 맞춤형 필터와 솔직한 리뷰 피드</p>
+          <div class="search-wrapper">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" id="home-search-input" class="search-input" placeholder="카페 이름 또는 지역(예: 신촌, 홍대)을 입력하세요...">
+          </div>
+        </section>
+
+        <!-- Search Layout Grid -->
+        <section class="search-container">
+          <!-- Sidebar Filters -->
+          <aside class="filter-sidebar">
+            <div class="filter-header">
+              <div class="filter-title">
+                <i class="fas fa-sliders-h"></i>
+                <span>필터 조건</span>
+              </div>
+              <button id="btn-reset-filters" class="btn-reset-filters">초기화</button>
+            </div>
+            
+            <div class="filter-group">
+              <div class="filter-group-title">공부 편의 시설</div>
+              <div class="filter-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-outlets">
+                  <span class="checkmark"></span>
+                  <span>콘센트 많음</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-wifi">
+                  <span class="checkmark"></span>
+                  <span>초고속 와이파이</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <div class="filter-group-title">집중도 & 분위기</div>
+              <div class="filter-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-quiet">
+                  <span class="checkmark"></span>
+                  <span>조용한 공간 (독서실형)</span>
+                </label>
+              </div>
+            </div>
+            
+            <div class="filter-group">
+              <div class="filter-group-title">공간 크기</div>
+              <div class="filter-options">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="filter-large">
+                  <span class="checkmark"></span>
+                  <span>대형 매장 (40석+)</span>
+                </label>
+              </div>
+            </div>
+          </aside>
+
+          <!-- Cafe List Main Panel -->
+          <article class="cafe-list-wrapper">
+            <div class="list-info">
+              <div class="result-count">총 <span>0</span>개의 스터디 카페</div>
+              <select id="sort-cafes" class="sort-select">
+                <option value="rating">평점 높은 순</option>
+                <option value="reviews">리뷰 많은 순</option>
+                <option value="name">이름 가나다순</option>
+              </select>
+            </div>
+            
+            <!-- Cafe Cards Grid -->
+            <div id="cafe-grid-container" class="cafe-grid">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </article>
+        </section>
+      </div>
+
+      <!-- VIEW 2: CAFE DETAIL VIEW -->
+      <div id="detail-view" class="view">
+        <div id="detail-view-body">
+          <!-- Rendered via JavaScript -->
+        </div>
+      </div>
+
+      <!-- VIEW 3: MY PAGE VIEW -->
+      <div id="mypage-view" class="view">
+        <section class="mypage-header-card">
+          <div id="mypage-user-avatar-char" class="mypage-avatar">U</div>
+          <div class="mypage-info">
+            <h2 id="mypage-username">홍길동</h2>
+            <p id="mypage-useremail"><i class="far fa-envelope"></i> user@university.ac.kr</p>
+          </div>
+        </section>
+
+        <section class="mypage-content">
+          <div class="mypage-tabs">
+            <button id="tab-my-bookmarks" class="mypage-tab active">내 즐겨찾기 카페</button>
+            <button id="tab-my-reviews" class="mypage-tab">내가 남긴 후기</button>
+          </div>
+
+          <!-- Bookmarked Cafes Grid -->
+          <div id="section-bookmarks" class="mypage-section active">
+            <div id="mypage-bookmarks-grid" class="cafe-grid">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+
+          <!-- User Reviews List -->
+          <div id="section-reviews" class="mypage-section">
+            <div id="mypage-reviews-list" class="my-reviews-list">
+              <!-- Rendered via JavaScript -->
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">
+          <i class="fas fa-graduation-cap"></i> StudySpot
+        </div>
+        <div class="footer-text">
+          © 2026 StudySpot. Designed for college students. All functions run on localStorage offline.
+        </div>
+      </div>
+    </footer>
+
+    <!-- AUTHENTICATION MODAL (LOGIN & REGISTER) -->
+    <div id="auth-modal" class="modal-overlay">
+      <div class="modal-container">
+        <button id="modal-close-btn" class="modal-close-btn">
+          <i class="fas fa-times"></i>
+        </button>
+        
+        <div class="modal-tabs">
+          <button id="tab-login" class="modal-tab active">로그인</button>
+          <button id="tab-register" class="modal-tab">회원가입</button>
+        </div>
+        
+        <div class="modal-body">
+          <!-- Log In Form -->
+          <form id="form-login" class="auth-form active">
+            <div class="form-group">
+              <label for="login-email">이메일 주소</label>
+              <div class="form-input-wrapper">
+                <i class="far fa-envelope"></i>
+                <input type="email" id="login-email" class="form-input" placeholder="example@university.ac.kr" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="login-password">비밀번호</label>
+              <div class="form-input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-auth-submit">로그인하기</button>
+          </form>
+          
+          <!-- Register Form -->
+          <form id="form-register" class="auth-form">
+            <div class="form-group">
+              <label for="register-name">이름 (닉네임)</label>
+              <div class="form-input-wrapper">
+                <i class="far fa-user"></i>
+                <input type="text" id="register-name" class="form-input" placeholder="학습용 닉네임" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="register-email">이메일 주소</label>
+              <div class="form-input-wrapper">
+                <i class="far fa-envelope"></i>
+                <input type="email" id="register-email" class="form-input" placeholder="name@university.ac.kr" required>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="register-password">비밀번호</label>
+              <div class="form-input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input type="password" id="register-password" class="form-input" placeholder="8자 이상 권장" required>
+              </div>
+            </div>
+            
+            <button type="submit" class="btn-auth-submit">회원가입 완료</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATIONS CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+  </div>
+
+  <!-- Main JavaScript File -->
+  <script src="app.js"></script>
+</body>
+</html>
